@@ -19,7 +19,7 @@
     "test:a11y:operable": "playwright test --config=WCAG-2.1-AA/playwright.config.ts WCAG-2.1-AA/tests/02-operable.spec.ts",
     "test:a11y:understandable": "playwright test --config=WCAG-2.1-AA/playwright.config.ts WCAG-2.1-AA/tests/03-understandable.spec.ts",
     "test:a11y:robust": "playwright test --config=WCAG-2.1-AA/playwright.config.ts WCAG-2.1-AA/tests/04-robust.spec.ts",
-    "test:a11y:ci": "playwright test --config=WCAG-2.1-AA/playwright.config.ts WCAG-2.1-AA/tests/ --reporter=html,junit",
+    "test:a11y:ci": "playwright test --config=WCAG-2.1-AA/playwright.config.ts WCAG-2.1-AA/tests/ --reporter=html,junit,list",
     "audit:security": "npm audit && node tests/security/supply-chain-audit.js",
     "type-check": "tsc --noEmit"
   },
