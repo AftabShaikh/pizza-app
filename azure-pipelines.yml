@@ -1,0 +1,64 @@
+trigger:
+  branches:
+    include:
+      - accessibility
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  NODE_VERSION: '20.x'
+  PLAYWRIGHT_JUNIT_OUTPUT_NAME: 'playwright-junit.xml'
+
+steps:
+  - task: NodeTool@0
+    displayName: 'Use Node.js $(NODE_VERSION)'
+    inputs:
+      versionSpec: $(NODE_VERSION)
+
+  - script: npm ci
+    displayName: 'Install dependencies'
+
+  - script: npx playwright install --with-deps chromium
+    displayName: 'Install Playwright Chromium browser'
+
+  - script: npm run build
+    displayName: 'Build Next.js app'
+
+  - script: |
+      npm run start &
+      npx wait-on http://localhost:3000 --timeout 60000
+    displayName: 'Start app and wait for it to be ready'
+
+  - script: npm run test:a11y:ci
+    displayName: 'Run WCAG 2.1 AA accessibility tests'
+    env:
+      PLAYWRIGHT_JUNIT_OUTPUT_NAME: $(PLAYWRIGHT_JUNIT_OUTPUT_NAME)
+      CI: true
+
+  - task: PublishTestResults@2
+    displayName: 'Publish accessibility test results'
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: '$(PLAYWRIGHT_JUNIT_OUTPUT_NAME)'
+      testRunTitle: 'WCAG 2.1 AA Accessibility Tests'
+      failTaskOnFailedTests: true
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish Playwright HTML report'
+    condition: always()
+    inputs:
+      targetPath: playwright-report
+      artifact: a11y-html-report
+      publishLocation: pipeline
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish screenshots and traces'
+    condition: always()
+    inputs:
+      targetPath: test-results
+      artifact: a11y-test-results
+      publishLocation: pipeline
