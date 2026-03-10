@@ -3,7 +3,7 @@ import path from 'path';
 import { logError } from '@/lib/instrumentation/logger';
 
 // File locking mechanism to prevent race conditions
-const fileLocks = new Map<string, Promise<void>>();
+const fileLocks = new Map<string, Promise<unknown>>();
 
 export async function safeFileRead<T>(filePath: string): Promise<T> {
   try {

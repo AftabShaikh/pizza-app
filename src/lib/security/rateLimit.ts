@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { rateLimit } from '@/lib/security/rateLimit';
 
 // Rate limiting storage (in production, use Redis)
 const requestCounts = new Map<string, { count: number; resetTime: number }>();

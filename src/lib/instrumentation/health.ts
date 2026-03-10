@@ -281,7 +281,7 @@ class HealthMonitor {
   /**
    * Default health check: API connectivity
    */
-  private async checkApiHealth(): HealthCheck {
+  private async checkApiHealth(): Promise<HealthCheck> {
     try {
       const startTime = performance.now();
       
