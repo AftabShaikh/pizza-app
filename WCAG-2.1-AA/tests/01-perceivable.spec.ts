@@ -26,7 +26,7 @@ const PAGES = [
 
 /** Waits for the page to be network-idle so Next.js client hydration completes */
 async function gotoAndWait(page: Page, path: string) {
-  await page.goto(path, { waitUntil: 'networkidle' });
+  await page.goto(path, { waitUntil: 'load' });
 }
 
 // ---------------------------------------------------------------------------
