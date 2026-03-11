@@ -8,6 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   reporter: [
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
+    ['junit', { outputFile: '../playwright-junit.xml' }],
     ['list'],
   ],
   use: {

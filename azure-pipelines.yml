@@ -10,7 +10,6 @@ pool:
 
 variables:
   NODE_VERSION: '20.x'
-  PLAYWRIGHT_JUNIT_OUTPUT_NAME: 'playwright-junit.xml'
 
 steps:
   - task: NodeTool@0
@@ -36,12 +35,11 @@ steps:
     displayName: 'Run WCAG 2.1 AA accessibility tests'
     continueOnError: true
     env:
-      PLAYWRIGHT_JUNIT_OUTPUT_NAME: $(PLAYWRIGHT_JUNIT_OUTPUT_NAME)
       CI: true
 
   - script: |
       mkdir -p playwright-report
-      [ -f "$(PLAYWRIGHT_JUNIT_OUTPUT_NAME)" ] || echo '<testsuites/>' > "$(PLAYWRIGHT_JUNIT_OUTPUT_NAME)"
+      [ -f "playwright-junit.xml" ] || echo '<testsuites/>' > "playwright-junit.xml"
     displayName: 'Ensure report folders exist'
     condition: always()
 
@@ -50,7 +48,7 @@ steps:
     condition: always()
     inputs:
       testResultsFormat: JUnit
-      testResultsFiles: '$(PLAYWRIGHT_JUNIT_OUTPUT_NAME)'
+      testResultsFiles: 'playwright-junit.xml'
       testRunTitle: 'WCAG 2.1 AA Accessibility Tests'
       failTaskOnFailedTests: true
 
