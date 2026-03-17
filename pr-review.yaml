@@ -29,7 +29,7 @@ steps:
       -p 4321:4321
       -v $(Build.ArtifactStagingDirectory)/copilot:/work/copilot
       -v $(Build.SourcesDirectory):/sources
-      $(ACR_LOGIN_SERVER)/github-copilot/cli
+      $(ACR_LOGIN_SERVER)/github-copilot/cli:latest
       --headless --port 4321 --log-level info --log-dir /work/copilot
 
 - task: Docker@2
