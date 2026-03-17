@@ -19,6 +19,14 @@ steps:
     containerRegistry: $(DOCKER_SERVICECONNECTION_NAME)
 
 - task: AzureCLI@2
+  displayName: "Debug: show pipeline identity"
+  inputs:
+    azureSubscription: $(ACR_SERVICECONNECTION_NAME)
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      az account show --query "user" -o json
+- task: AzureCLI@2
   displayName: "Debug: list tags via az acr (data plane)"
   inputs:
     azureSubscription: $(ACR_SERVICECONNECTION_NAME)
