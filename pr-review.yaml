@@ -17,6 +17,16 @@ steps:
   inputs:
     command: login
     containerRegistry: $(DOCKER_SERVICECONNECTION_NAME)
+
+- task: AzureCLI@2
+  displayName: "Debug: list tags via az acr (data plane)"
+  inputs:
+    azureSubscription: $(ACR_SERVICECONNECTION_NAME)
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      az acr repository show-tags -n adopullrequests --repository github-copilot/cli -o table
+      
 - bash: |
     docker pull adopullrequests-b6d5e6d8atb0gqdb.azurecr.io/github-copilot/cli:latest
   displayName: "Sanity check: pull Copilot CLI image"
