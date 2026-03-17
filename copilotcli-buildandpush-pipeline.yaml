@@ -13,12 +13,7 @@ pool:
     #name: '<value>'
 
 variables:
-  - name: ACR_LOGIN_SERVER
-    value: $(ACR_LOGIN_SERVER)
-  - name: ACR_NAME
-    value: $(ACR_NAME)
-  - name: IMAGE_NAME
-    value: 'github-copilot/cli'
+  - group: 'GitHub-Copilot'
 
 steps:
   - checkout: self
