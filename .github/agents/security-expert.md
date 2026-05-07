@@ -174,6 +174,12 @@ For each finding:
 - **Remediation:** Specific fix with code example
 - **Verification:** How to test the fix
 ```
+Generate MD report:
+```
+- Generate an MD report under the folder `security-reports/` with a filename indicating the date and scope (e.g., `2025-06-15-full-app-analysis.md`)
+- Include the format above for each finding, organized by OWASP category
+- Summarize overall risk posture and key recommendations at the end
+```
 
 ---
 
