@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { PizzaCard } from '@/components/pizza/PizzaCard';
 import { Pizza, PizzaSize, Topping } from '@/types';
@@ -8,22 +8,23 @@ import pizzasData from '@/data/pizzas.json';
 import sizesData from '@/data/sizes.json';
 import toppingsData from '@/data/toppings.json';
 
+const pizzas = pizzasData as Pizza[];
+const sizes = sizesData as PizzaSize[];
+const toppings = toppingsData as Topping[];
+
 export default function Home() {
-  const [pizzas, setPizzas] = useState<Pizza[]>([]);
-  const [sizes, setSizes] = useState<PizzaSize[]>([]);
-  const [toppings, setToppings] = useState<Topping[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
-  useEffect(() => {
-    setPizzas(pizzasData as Pizza[]);
-    setSizes(sizesData as PizzaSize[]);
-    setToppings(toppingsData as Topping[]);
-  }, []);
-
-  const categories = ['all', ...Array.from(new Set(pizzas.map(pizza => pizza.category)))];
-  const filteredPizzas = selectedCategory === 'all' 
-    ? pizzas.filter(pizza => pizza.isAvailable)
-    : pizzas.filter(pizza => pizza.category === selectedCategory && pizza.isAvailable);
+  const categories = useMemo(
+    () => ['all', ...Array.from(new Set(pizzas.map(pizza => pizza.category)))],
+    []
+  );
+  const filteredPizzas = useMemo(
+    () => selectedCategory === 'all'
+      ? pizzas.filter(pizza => pizza.isAvailable)
+      : pizzas.filter(pizza => pizza.category === selectedCategory && pizza.isAvailable),
+    [selectedCategory]
+  );
 
   return (
     <div className="min-h-screen bg-gray-50">
